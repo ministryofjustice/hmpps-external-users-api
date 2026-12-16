@@ -93,7 +93,7 @@ class RoleControllerTest {
       val roles = listOf(role1, role2)
       whenever(roleService.getRoles(isNull(), isNull(), any(), any())).thenReturn(PageImpl(roles))
 
-      val allRoles = roleController.getRoles(null, null, listOf(), Pageable.unpaged())
+      val allRoles = roleController.getPagedRoles(null, null, listOf(), Pageable.unpaged())
       verify(roleService).getRoles(
         null,
         null,
@@ -107,7 +107,7 @@ class RoleControllerTest {
     fun `No Roles Found`(): Unit = runBlocking {
       whenever(roleService.getRoles(isNull(), isNull(), any(), any())).thenReturn(PageImpl(listOf()))
 
-      val noRoles = roleController.getRoles(null, null, listOf(), Pageable.unpaged())
+      val noRoles = roleController.getPagedRoles(null, null, listOf(), Pageable.unpaged())
       verify(roleService).getRoles(
         null,
         null,

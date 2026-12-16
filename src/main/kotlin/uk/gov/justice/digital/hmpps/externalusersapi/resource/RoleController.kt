@@ -143,7 +143,7 @@ class RoleController(
       ),
     ],
   )
-  suspend fun getRoles(
+  suspend fun getPagedRoles(
     @Parameter(description = "Role name or partial of a role name")
     @RequestParam(required = false)
     roleName: String?,

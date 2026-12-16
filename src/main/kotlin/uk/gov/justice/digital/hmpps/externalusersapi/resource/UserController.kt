@@ -186,7 +186,7 @@ class UserController(
       ),
     ],
   )
-  suspend fun searchForUser(
+  suspend fun searchForUserByEmail(
     @Parameter(description = "The email address of the user.", required = true) @RequestParam
     email: String?,
   ): ResponseEntity<Any> {
