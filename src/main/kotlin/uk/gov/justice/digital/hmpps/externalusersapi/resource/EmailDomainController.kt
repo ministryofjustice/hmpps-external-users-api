@@ -1,6 +1,7 @@
 package uk.gov.justice.digital.hmpps.externalusersapi.resource
 
 import com.microsoft.applicationinsights.TelemetryClient
+import io.swagger.v3.oas.annotations.security.SecurityRequirement
 import jakarta.validation.Valid
 import jakarta.validation.constraints.NotBlank
 import jakarta.validation.constraints.Size
@@ -13,11 +14,13 @@ import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.ResponseStatus
 import org.springframework.web.bind.annotation.RestController
+import uk.gov.justice.digital.hmpps.externalusersapi.config.SECURITY_SCHEME_NAME
 import uk.gov.justice.digital.hmpps.externalusersapi.config.SecurityUserContext
 import uk.gov.justice.digital.hmpps.externalusersapi.service.EmailDomainService
 import java.util.UUID
 
 @RestController
+@SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = ["read"])
 class EmailDomainController(
   private val emailDomainService: EmailDomainService,
   private val telemetryClient: TelemetryClient,

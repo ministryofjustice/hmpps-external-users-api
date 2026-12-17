@@ -8,6 +8,7 @@ import io.swagger.v3.oas.annotations.media.Content
 import io.swagger.v3.oas.annotations.media.Schema
 import io.swagger.v3.oas.annotations.responses.ApiResponse
 import io.swagger.v3.oas.annotations.responses.ApiResponses
+import io.swagger.v3.oas.annotations.security.SecurityRequirement
 import io.swagger.v3.oas.annotations.tags.Tag
 import jakarta.validation.Valid
 import jakarta.validation.constraints.Email
@@ -32,6 +33,7 @@ import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.ResponseStatus
 import org.springframework.web.bind.annotation.RestController
 import uk.gov.justice.digital.hmpps.externalusersapi.config.ErrorResponse
+import uk.gov.justice.digital.hmpps.externalusersapi.config.SECURITY_SCHEME_NAME
 import uk.gov.justice.digital.hmpps.externalusersapi.repository.UserFilter.Status
 import uk.gov.justice.digital.hmpps.externalusersapi.repository.entity.User
 import uk.gov.justice.digital.hmpps.externalusersapi.resource.data.UserGroupDto
@@ -44,6 +46,7 @@ import java.time.LocalDateTime
 import java.util.UUID
 
 @RestController
+@SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = ["read"])
 @RequestMapping("/users")
 @Tag(name = "/users", description = "External User Controller")
 class UserController(
@@ -186,7 +189,7 @@ class UserController(
       ),
     ],
   )
-  suspend fun searchForUser(
+  suspend fun searchForUserByEmail(
     @Parameter(description = "The email address of the user.", required = true) @RequestParam
     email: String?,
   ): ResponseEntity<Any> {
