@@ -6,6 +6,7 @@ import io.swagger.v3.oas.annotations.media.Content
 import io.swagger.v3.oas.annotations.media.Schema
 import io.swagger.v3.oas.annotations.responses.ApiResponse
 import io.swagger.v3.oas.annotations.responses.ApiResponses
+import io.swagger.v3.oas.annotations.security.SecurityRequirement
 import jakarta.validation.Valid
 import jakarta.validation.constraints.NotBlank
 import jakarta.validation.constraints.Pattern
@@ -21,6 +22,7 @@ import org.springframework.web.bind.annotation.PutMapping
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RestController
 import uk.gov.justice.digital.hmpps.externalusersapi.config.ErrorResponse
+import uk.gov.justice.digital.hmpps.externalusersapi.config.SECURITY_SCHEME_NAME
 import uk.gov.justice.digital.hmpps.externalusersapi.resource.data.GroupDetails
 import uk.gov.justice.digital.hmpps.externalusersapi.resource.data.UserGroupDto
 import uk.gov.justice.digital.hmpps.externalusersapi.service.GroupExistsException
@@ -31,6 +33,7 @@ import uk.gov.justice.digital.hmpps.externalusersapi.service.RoleService.RoleNot
 
 @Validated
 @RestController
+@SecurityRequirement(name = SECURITY_SCHEME_NAME, scopes = ["read"])
 class GroupsController(
   private val groupsService: GroupsService,
 ) {

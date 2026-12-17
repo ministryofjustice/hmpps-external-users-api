@@ -7,10 +7,11 @@ import io.swagger.v3.oas.models.info.Info
 import io.swagger.v3.oas.models.security.SecurityRequirement
 import io.swagger.v3.oas.models.security.SecurityScheme
 import io.swagger.v3.oas.models.servers.Server
-import org.springdoc.core.customizers.OpenApiCustomizer
 import org.springframework.boot.info.BuildProperties
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
+
+const val SECURITY_SCHEME_NAME = "MAINTAIN_ACCESS_ROLES"
 
 @Configuration
 class OpenApiConfiguration(buildProperties: BuildProperties) {
@@ -37,7 +38,7 @@ class OpenApiConfiguration(buildProperties: BuildProperties) {
         SECURITY_SCHEME_NAME,
         SecurityScheme()
           .type(SecurityScheme.Type.HTTP)
-          .description("A HMPPS Auth access token with the necessary ROLE_ authorities to call this API.")
+          .description("A HMPPS Auth access token (JWT). The ROLE_ authority required, e.g. ROLE_MAINTAIN_ACCESS_ROLES, ROLE_MAINTAIN_OAUTH_USERS or ROLE_AUTH_GROUP_MANAGER, is stated on each endpoint.")
           .scheme("bearer")
           .bearerFormat("JWT")
           .`in`(SecurityScheme.In.HEADER)
@@ -45,19 +46,4 @@ class OpenApiConfiguration(buildProperties: BuildProperties) {
       ),
     )
     .addSecurityItem(SecurityRequirement().addList(SECURITY_SCHEME_NAME, listOf("read")))
-
-  @Bean
-  fun operationSecurityCustomizer() = OpenApiCustomizer { openApi ->
-    openApi.paths?.values?.forEach { pathItem ->
-      pathItem.readOperations().forEach { operation ->
-        if (operation.security == null) {
-          operation.addSecurityItem(SecurityRequirement().addList(SECURITY_SCHEME_NAME, listOf("read")))
-        }
-      }
-    }
-  }
-
-  private companion object {
-    const val SECURITY_SCHEME_NAME = "MAINTAIN_ACCESS_ROLES"
-  }
 }
