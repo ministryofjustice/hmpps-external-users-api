@@ -34,11 +34,7 @@ dependencies {
   implementation("org.flywaydb:flyway-core")
   implementation("io.opentelemetry:opentelemetry-api")
   implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
-  implementation("org.springdoc:springdoc-openapi-starter-webflux-ui:3.2.0")
-  // Temporarily pin swagger-ui for dompurify issues CVE-2026-11680(2-4)
-  constraints {
-    implementation("org.webjars:swagger-ui:5.34.1")
-  }
+  implementation("org.springdoc:springdoc-openapi-starter-webflux-ui:3.2.1")
 
   runtimeOnly("org.flywaydb:flyway-database-postgresql")
   runtimeOnly("org.postgresql:r2dbc-postgresql:1.1.3.RELEASE")
@@ -66,9 +62,6 @@ dependencies {
   testImplementation("org.testcontainers:testcontainers-postgresql:2.0.5")
   testImplementation("io.projectreactor:reactor-test")
   testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test")
-  testImplementation("io.swagger.parser.v3:swagger-parser:2.1.49") {
-    exclude(group = "io.swagger.core.v3")
-  }
 }
 
 kotlin {
