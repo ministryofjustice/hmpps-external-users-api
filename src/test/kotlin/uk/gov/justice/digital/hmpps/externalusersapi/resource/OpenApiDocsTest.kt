@@ -98,7 +98,6 @@ class OpenApiDocsTest(@Autowired private val buildProperties: BuildProperties) :
       .exchange()
       .expectStatus().isOk
       .expectBody()
-      // Queue admin and example endpoints come from the starter / template, and getCaseload is intentionally public
-      .jsonPath("$.paths[*][*][?(!@.security && @.operationId != 'getCaseload' && @.tags[0] != 'hmpps-queue-resource' && @.tags[0] != 'example-resource')]").doesNotExist()
+      .jsonPath("$.paths[*][*][?(!@.security)]").doesNotExist()
   }
 }
