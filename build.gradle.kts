@@ -34,7 +34,7 @@ dependencies {
   implementation("org.flywaydb:flyway-core")
   implementation("io.opentelemetry:opentelemetry-api")
   implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
-  implementation("org.springdoc:springdoc-openapi-starter-webflux-ui:3.3.0")
+  implementation("org.springdoc:springdoc-openapi-starter-webflux-ui:3.2.1")
 
   runtimeOnly("org.flywaydb:flyway-database-postgresql")
   runtimeOnly("org.postgresql:r2dbc-postgresql:1.1.4.RELEASE")
